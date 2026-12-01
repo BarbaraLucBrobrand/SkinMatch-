@@ -43,7 +43,7 @@ const ACTIVE_SLOTS = ['amSerum', 'pmTreatment'];
 
 export const NOTES = {
   patchTest: 'Patch-test new products for 2–3 days first.',
-  redFlag: 'Your answers suggest painful, deep breakouts. We recommend seeing a dermatologist – until then we show only a gentle basic routine.',
+  redFlag: 'Your answers suggest painful, deep breakouts. Please see a dermatologist or a doctor – until then we show only a gentle basic routine.',
   pregnancy: 'We left out retinoids and exfoliating acids. Check new products with your doctor.',
   fragrance: 'We left out products that contain fragrance. For some products fragrance is not confirmed yet – check the label.',
   overBudget: 'This is over your budget – there is no cheaper option in our database for these steps.',

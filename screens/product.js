@@ -1,7 +1,7 @@
 /* Product detail. */
 
 import {
-  esc, ICONS, thumb, formatPrice, productName, backHeader, openSheet, closeSheet, toast, emptyState,
+  esc, ICONS, thumb, formatPrice, productName, backHeader, openSheet, closeSheet, toast, emptyState, disclaimerNote,
 } from '../ui.js';
 import {
   matchPercent, exclusionReason, isSafetyExcluded, fitReasons, similarProducts, CONCERN_LABELS,
@@ -98,12 +98,11 @@ export function render(ctx, id) {
         <button type="button" class="btn btn-secondary btn-compact${owned ? ' is-on' : ''}" data-pd="own" aria-pressed="${owned}" data-key="pd-own">${ICONS.shelf}<span>${owned ? 'On my shelf' : 'I already own this'}</span></button>
         <a class="shop-link" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" aria-label="View in shop: ${esc(productName(p))} (opens in a new tab)">View in shop ${ICONS.external}</a>
       </div>
+      ${disclaimerNote({ after: 'Prices may change.' })}
 
       ${similar.length ? `
       <h2 class="section-title">Similar products</h2>
       <ul class="prod-list">${similar.map((x) => productCard(x, ctx)).join('')}</ul>` : ''}
-
-      <p class="disclaimer">SkinMatch gives cosmetic guidance, not medical advice. Patch-test new products. Prices may change.</p>
     </section>`;
 }
 

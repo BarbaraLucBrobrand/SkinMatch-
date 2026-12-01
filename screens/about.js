@@ -1,6 +1,6 @@
 /* About SkinMatch. */
 
-import { backHeader, logo } from '../ui.js';
+import { backHeader, logo, disclaimerFull } from '../ui.js';
 import { brandCount } from '../data.js';
 
 export const title = () => 'About';
@@ -26,6 +26,7 @@ export function render(ctx) {
       <h2 class="section-title">Good to know</h2>
       <p class="pd-text">Products, ingredients and prices come only from our product sheet. We don't use ratings, reviews, tracking or accounts, and everything you enter stays on this device.</p>
 
-      <p class="disclaimer">SkinMatch gives cosmetic guidance, not medical advice. Patch-test new products. Prices may change. If you have painful, deep breakouts or a skin condition, see a dermatologist.</p>
+      <h2 class="section-title">Disclaimer</h2>
+      ${disclaimerFull('pd-text')}
     </section>`;
 }
