@@ -1,5 +1,21 @@
-/* Local content written in SkinMatch's own words: daily tips and the ingredient glossary.
+/* Local content written in SkinMatch's own words: the disclaimer, daily tips and the ingredient glossary.
    General cosmetic information only – no medical claims. */
+
+/* ---------- Disclaimer ---------- */
+// The only place for this wording. `short` sits under buttons and lists (see disclaimerNote in ui.js);
+// `full` is shown on About, in Settings and in the "Read the full disclaimer" sheet.
+// README.md repeats the full text – keep the two in sync.
+
+export const DISCLAIMER = {
+  title: 'Disclaimer',
+  short: "SkinMatch gives cosmetic guidance, not medical advice, and doesn't replace a dermatologist. Patch-test new products.",
+  full: [
+    'SkinMatch is not medical advice and does not replace a dermatologist.',
+    'If you have a skin condition, acne (especially painful, deep or long-lasting breakouts), irritation or any change in your skin that worries you, see a dermatologist or a doctor.',
+    "Product information – ingredients, skin types, prices, and vegan, cruelty-free or fragrance-free status – comes from manufacturers' and retailers' websites, not from user reviews or opinions. It may be incomplete or out of date, so always check the product label before use.",
+    'Every skin reacts differently. Patch-test new products. The SkinMatch team is not responsible for any adverse reactions or side effects from using the recommended products.',
+  ],
+};
 
 /* ---------- Tips of the day (30) ---------- */
 // `types` / `concerns` limit a tip to matching users; tips without them suit everyone.

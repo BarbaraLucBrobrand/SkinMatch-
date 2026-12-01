@@ -2,7 +2,7 @@
 
 import { QUESTIONS, computeProfile } from '../quiz.js';
 import { buildRoutine, explainWithAI, buildNotes } from '../matching.js';
-import { esc, ICONS, announce } from '../ui.js';
+import { esc, ICONS, announce, disclaimerNote } from '../ui.js';
 
 export const title = (ctx) => `Question ${ctx.session.quiz.index + 1} of ${QUESTIONS.length}`;
 
@@ -67,6 +67,7 @@ export function render(ctx) {
       </div>
       <div class="quiz-bottom">
         <button type="button" class="btn btn-primary" data-quiz="next" ${isAnswered(q, answers) ? '' : 'disabled'}>${isLast ? 'See my routine' : 'Next'}</button>
+        ${isLast ? disclaimerNote() : ''}
       </div>
     </section>`;
 }

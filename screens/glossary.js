@@ -1,6 +1,6 @@
 /* Ingredient glossary. */
 
-import { esc, ICONS, backHeader, emptyState, formatPrice } from '../ui.js';
+import { esc, ICONS, backHeader, emptyState, formatPrice, disclaimerNote } from '../ui.js';
 import { GLOSSARY, productsWith } from '../content.js';
 import { CONCERN_LABELS } from '../matching.js';
 
@@ -53,7 +53,7 @@ export function render(ctx, openId) {
       <label class="visually-hidden" for="gl-search">Search ingredients</label>
       <div class="search-box">${ICONS.explore}<input id="gl-search" class="field field-search" type="search" value="${esc(query)}" placeholder="Search ingredients" autocomplete="off"></div>
       <div id="gl-results">${listHtml(ctx, openId)}</div>
-      <p class="disclaimer">General cosmetic information, not medical advice. Check new products with your doctor if you are pregnant or breastfeeding.</p>
+      ${disclaimerNote({ after: 'Check new products with your doctor if you are pregnant or breastfeeding.' })}
     </section>`;
 }
 

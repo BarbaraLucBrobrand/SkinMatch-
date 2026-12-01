@@ -1,7 +1,7 @@
 /* Routine – steps with swap, owned products, reorder/remove and the conflict checker. */
 
 import {
-  esc, ICONS, thumb, emptyState, formatPrice, productName, openSheet, closeSheet, confirmSheet, toast, dateKey,
+  esc, ICONS, thumb, emptyState, formatPrice, productName, openSheet, closeSheet, confirmSheet, toast, dateKey, disclaimerNote,
 } from '../ui.js';
 import {
   alternativesFor, matchPercent, reasonFor, slotFor, isSafetyExcluded, exclusionReason, similarProducts, skinTypeTitle, stepLabel,
@@ -96,6 +96,7 @@ export function render(ctx) {
         <span class="total-amount">${formatPrice(cost)}</span>
       </div>
       <p class="budget-note">Each product is counted once. Products you own are not added to the cost.</p>
+      ${disclaimerNote()}
     </section>`;
 }
 

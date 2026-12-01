@@ -1,4 +1,6 @@
-/* Shared UI helpers: icons, formatting, bottom sheet, toast, empty states. */
+/* Shared UI helpers: icons, formatting, bottom sheet, toast, empty states, disclaimer. */
+
+import { DISCLAIMER } from './content.js';
 
 export const esc = (s) => String(s ?? '')
   .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
@@ -125,6 +127,29 @@ export function emptyState({ text, action, href, actionAttr = '' }) {
       <p class="empty-text">${esc(text)}</p>
       ${button}
     </div>`;
+}
+
+/* ---------- Disclaimer ---------- */
+
+/** The full disclaimer as paragraphs with the given class. */
+export const disclaimerFull = (className) =>
+  DISCLAIMER.full.map((t) => `<p class="${className}">${esc(t)}</p>`).join('');
+
+/**
+ * The short disclaimer with a button that opens the full text (wired once in app.js).
+ * `before` / `after` add a screen-specific sentence so a screen keeps a single note.
+ */
+export function disclaimerNote({ before = '', after = '', className = 'disclaimer' } = {}) {
+  const text = [before, DISCLAIMER.short, after].filter(Boolean).join(' ');
+  return `
+    <div class="${className}" role="note">
+      <p>${esc(text)}</p>
+      <button type="button" class="btn-text btn-text-sm" data-disclaimer>Read the full disclaimer</button>
+    </div>`;
+}
+
+export function openDisclaimer() {
+  openSheet({ title: DISCLAIMER.title, body: disclaimerFull('sheet-text') });
 }
 
 /* ---------- Screen header for full-screen pages ---------- */

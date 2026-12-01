@@ -1,6 +1,6 @@
-/* Settings – reminders, notifications, dark mode, currency, export and reset. */
+/* Settings – reminders, notifications, dark mode, currency, export, reset and the disclaimer. */
 
-import { esc, ICONS, backHeader, copyText, confirmSheet, toast } from '../ui.js';
+import { esc, ICONS, backHeader, copyText, confirmSheet, toast, disclaimerFull } from '../ui.js';
 import { clearStore, clearPhotos, defaultStore, isStorageAvailable } from '../storage.js';
 
 export const title = () => 'Settings';
@@ -52,6 +52,9 @@ export function render(ctx) {
         <button type="button" class="btn btn-secondary btn-compact" data-set="export">${ICONS.download}<span>Export my data</span></button>
         <button type="button" class="btn btn-secondary btn-compact btn-danger" data-set="reset">${ICONS.trash}<span>Reset everything</span></button>
       </div>
+
+      <h2 class="section-title">Disclaimer</h2>
+      <div class="card">${disclaimerFull('card-text')}</div>
     </section>`;
 }
 

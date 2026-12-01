@@ -1,6 +1,6 @@
 /* Explore – catalogue with search, filters, sorting and match %. */
 
-import { esc, ICONS, thumb, formatPrice, emptyState, openSheet, closeSheet, plural } from '../ui.js';
+import { esc, ICONS, thumb, formatPrice, emptyState, openSheet, closeSheet, plural, disclaimerNote } from '../ui.js';
 import { matchPercent, exclusionReason, baseScore, CONCERN_LABELS } from '../matching.js';
 import { CATEGORIES, SKIN_TYPES, usableAM, usablePM } from '../data.js';
 import { routineIds } from '../model.js';
@@ -132,7 +132,7 @@ export function render(ctx) {
       ${!f.q && !any ? recommended : ''}
 
       <div id="explore-results">${resultsHtml(ctx)}</div>
-      <p class="disclaimer">Match % compares products within the same category for your profile. Cosmetic guidance, not medical advice.</p>
+      ${disclaimerNote({ before: 'Match % compares products within the same category for your profile.' })}
     </section>`;
 }
 

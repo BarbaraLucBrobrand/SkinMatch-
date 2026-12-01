@@ -1,6 +1,6 @@
 /* Welcome – headline, quick facts and the way into onboarding or the quiz. */
 
-import { logo } from '../ui.js';
+import { logo, disclaimerNote } from '../ui.js';
 
 export const title = () => 'Welcome';
 
@@ -23,7 +23,7 @@ export function render(ctx) {
         <button type="button" class="btn btn-primary" data-go="start">Get started</button>
         <button type="button" class="btn-text" data-go="existing">I already have a profile</button>
         <p class="profile-note" id="profile-note" role="status" hidden></p>
-        <p class="fineprint">Cosmetic guidance, not medical advice.</p>
+        ${disclaimerNote({ className: 'fineprint' })}
       </div>
     </section>`;
 }

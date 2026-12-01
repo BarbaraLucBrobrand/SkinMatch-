@@ -4,8 +4,9 @@ import { CONCERN_LABELS, skinTypeTitle } from '../matching.js';
 import { toSavedRoutine, changedCount, routineCost, activePlans } from '../model.js';
 import { sendQuizResult, sendRoutineSaved } from '../webhook.js';
 import {
-  esc, ICONS, logo, formatPrice, productName, plural, capitalise, dateKey, copyText, announce,
+  esc, ICONS, logo, formatPrice, productName, plural, capitalise, dateKey, copyText, announce, disclaimerNote,
 } from '../ui.js';
+import { DISCLAIMER } from '../content.js';
 
 export const title = () => 'Your match';
 
@@ -112,7 +113,7 @@ export function render(ctx) {
         <button type="button" class="btn btn-secondary" data-result="copy">Copy my routine</button>
         <button type="button" class="btn btn-secondary" data-result="retake">Retake quiz</button>
       </div>
-      <p class="disclaimer">SkinMatch gives cosmetic guidance, not medical advice. Patch-test new products. Prices may change.</p>
+      ${disclaimerNote({ after: 'Prices may change.' })}
     </section>`;
 }
 
@@ -206,6 +207,6 @@ function routineAsText({ profile, routine, reasons, notes }) {
   }
   lines.push('', 'Notes:');
   [...notes.warnings, ...notes.info].forEach((n) => lines.push(`- ${n}`));
-  lines.push('', 'SkinMatch gives cosmetic guidance, not medical advice. Patch-test new products. Prices may change.');
+  lines.push('', `${DISCLAIMER.short} Prices may change.`);
   return lines.join('\n');
 }

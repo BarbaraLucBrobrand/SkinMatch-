@@ -3,7 +3,7 @@
 import { loadProducts } from './data.js';
 import { loadStore, saveStore } from './storage.js';
 import { computeProfile, isAnswerComplete } from './quiz.js';
-import { ICONS, logo, closeSheet, dateKey } from './ui.js';
+import { ICONS, logo, closeSheet, dateKey, openDisclaimer } from './ui.js';
 import { stepsFor, routineDate, autoTime, refreshDay } from './model.js';
 
 import * as start from './screens/start.js';
@@ -361,6 +361,11 @@ async function boot() {
   navStack.push(location.hash);
   render(true);
 }
+
+// "Read the full disclaimer" appears on many screens; one handler opens the sheet for all of them.
+document.addEventListener('click', (e) => {
+  if (e.target.closest('[data-disclaimer]')) openDisclaimer();
+});
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   window.addEventListener('load', () => {

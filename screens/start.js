@@ -1,6 +1,6 @@
 /* Start – shown each time the app opens: welcome, Start and a device-only log in. */
 
-import { esc, ICONS, openSheet, closeSheet } from '../ui.js';
+import { esc, ICONS, openSheet, closeSheet, disclaimerNote } from '../ui.js';
 import { skinTypeTitle } from '../matching.js';
 
 export const title = () => 'Welcome';
@@ -21,6 +21,7 @@ export function render(ctx) {
         <button type="button" class="btn btn-primary" data-splash="start">Start</button>
         <button type="button" class="btn btn-secondary" data-splash="login">Log in</button>
         <p class="fineprint">No password needed. Your profile stays on this device.</p>
+        ${disclaimerNote({ className: 'fineprint' })}
       </div>
     </section>`;
 }
