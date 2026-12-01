@@ -31,15 +31,13 @@
 
 | Brand | Products | Brand | Products |
 | --- | ---: | --- | ---: |
-| The Ordinary | 10 | SKIN1004 | 3 |
-| Beauty of Joseon | 8 | Biodance | 2 |
-| Dr. Althea | 6 | Medicube | 2 |
-| Mediheal | 6 | Round Lab | 2 |
-| COSRX | 5 | Isntree | 1 |
-| Anua | 3 | Some By Mi | 1 |
-| | | Torriden | 1 |
+| The Ordinary | 10 | Tołpa | 5 |
+| La Roche-Posay | 7 | Ziaja | 5 |
+| CeraVe | 6 | Nacomi | 3 |
+| Bioderma | 5 | Paula's Choice | 2 |
+| Garnier | 5 | COSRX | 2 |
 
-Each row holds the brand, name, category, main function, key ingredients, suitable skin types, concerns, time of day, size, price in PLN, whether it contains a retinoid or an exfoliating acid, and a link to a Polish shop. To change the catalogue, edit the CSV. The welcome screen, onboarding and About screen take their product and brand counts from it.
+Each row holds the brand, name, category, main function, key ingredients, suitable skin types, concerns, time of day, size, price in PLN, whether it contains a retinoid or an exfoliating acid, a link to a Polish shop, and notes such as routine step, cautions, and whether it is vegan, cruelty-free or fragrance-free. To change the catalogue, edit the CSV. The welcome screen, onboarding and About screen take their product and brand counts from it.
 
 ## Tech stack
 

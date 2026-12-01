@@ -1,7 +1,7 @@
 {
   "name": "SkinMatch",
   "short_name": "SkinMatch",
-  "description": "Skincare that matches your skin – routines from 50 products by 13 brands, prices in PLN.",
+  "description": "Skincare that matches your skin – routines from 50 products by 10 brands, prices in PLN.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
