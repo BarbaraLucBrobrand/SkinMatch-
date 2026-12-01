@@ -52,7 +52,7 @@ function freshSession() {
     openCheckin: false,
     justTicked: null,
     explore: {
-      q: '', category: '', skinType: '', concern: '', maxPrice: 130,
+      q: '', category: '', skinType: '', concern: '', maxPrice: 300,
       time: '', noRetinoids: false, noAcids: false, sort: 'match',
     },
   };
@@ -321,12 +321,32 @@ function renderError(detail) {
 
 let started = false;
 
+/* Saved routines, lists and favourites can point at products that are no longer
+   in the CSV (for example after the catalogue changed). Remove those entries. */
+function dropUnknownProducts() {
+  const known = (id) => Boolean(ctx.byId[id]);
+  const s = ctx.store;
+  let changed = false;
+  const keep = (list, test) => {
+    if (!Array.isArray(list)) return list;
+    const next = list.filter(test);
+    if (next.length !== list.length) changed = true;
+    return next;
+  };
+  if (s.routine) ['AM', 'PM'].forEach((t) => { s.routine[t] = keep(s.routine[t], (x) => known(x.productId)); });
+  s.favourites = keep(s.favourites, known);
+  s.shelf = keep(s.shelf, known);
+  s.shopping = keep(s.shopping, known);
+  if (changed) ctx.save();
+}
+
 async function boot() {
   ctx.applyTheme();
   renderLoading();
   try {
     ctx.products = await loadProducts();
     ctx.byId = Object.fromEntries(ctx.products.map((p) => [p.id, p]));
+    dropUnknownProducts();
   } catch (err) {
     renderError(err);
     return;

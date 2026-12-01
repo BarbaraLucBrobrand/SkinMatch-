@@ -25,7 +25,7 @@ export const SLOTS = {
   amMoisturiser: { time: 'AM', kind: 'moisturiser', label: 'Moisturiser', categories: ['Moisturiser'] },
   amSunscreen:   { time: 'AM', kind: 'sunscreen',   label: 'SPF',         categories: ['Sunscreen'] },
   pmCleanser:    { time: 'PM', kind: 'cleanser',    label: 'Cleanser',    categories: ['Cleanser'] },
-  pmTreatment:   { time: 'PM', kind: 'treatment',   label: 'Treatment',   categories: ['Serum', 'Toner', 'Toner pad'] },
+  pmTreatment:   { time: 'PM', kind: 'treatment',   label: 'Treatment',   categories: ['Serum', 'Toner', 'Toner pad', 'Exfoliant', 'Treatment'] },
   pmMoisturiser: { time: 'PM', kind: 'moisturiser', label: 'Moisturiser', categories: ['Moisturiser'] },
 };
 
@@ -45,7 +45,7 @@ export const NOTES = {
   patchTest: 'Patch-test new products for 2–3 days first.',
   redFlag: 'Your answers suggest painful, deep breakouts. We recommend seeing a dermatologist – until then we show only a gentle basic routine.',
   pregnancy: 'We left out retinoids and exfoliating acids. Check new products with your doctor.',
-  fragrance: "Fragrance-free filtering is coming soon – our product sheet doesn't have fragrance data yet.",
+  fragrance: 'We left out products that contain fragrance. For some products fragrance is not confirmed yet – check the label.',
   overBudget: 'This is over your budget – there is no cheaper option in our database for these steps.',
 };
 
@@ -61,6 +61,7 @@ function passesSkinType(p, profile) {
 }
 
 function passesSafety(p, profile) {
+  if (profile.fragrance && p.fragranceFree === 'no') return false;
   if ((profile.pregnant || profile.redFlag || profile.sensitive) && isActive(p)) return false;
   if (profile.under20 && p.retinoid) return false;
   return true;
@@ -304,6 +305,7 @@ export const skinTypeTitle = (profile) =>
 /** Why the user's hard filters exclude this product, or null. Safety reasons come first. */
 export function exclusionReason(p, profile) {
   if (!profile) return null;
+  if (profile.fragrance && p.fragranceFree === 'no') return 'Contains fragrance – you asked to avoid it';
   if (profile.pregnant && p.retinoid) return 'Contains a retinoid – not advised during pregnancy or breastfeeding';
   if (profile.pregnant && p.acid) return 'Contains an exfoliating acid – left out during pregnancy or breastfeeding';
   if (profile.redFlag && isActive(p)) return `Contains ${p.retinoid ? 'a retinoid' : 'an exfoliating acid'} – we keep things gentle until you see a dermatologist`;

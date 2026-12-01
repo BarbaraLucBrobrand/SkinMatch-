@@ -102,6 +102,8 @@ const CATEGORY_COLOURS = {
   Moisturiser: '#F3E4D3',
   Sunscreen: '#F6E0C4',
   'Eye care': '#E6D8C8',
+  Exfoliant: '#EBD9C6',
+  Treatment: '#F4C2C2',
   Mask: '#F4C2C2',
   Patch: '#FCE8EC',
 };

@@ -2,7 +2,7 @@
    App files are network-first (so updates show up straight away) with the cache as fallback;
    fonts and PapaParse from CDNs are cache-first. */
 
-const CACHE = 'skinmatch-v1.0.3';
+const CACHE = 'skinmatch-v1.0.4';
 
 const SHELL = [
   './',
