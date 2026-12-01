@@ -2,7 +2,7 @@
 
 **Skincare that matches your skin.** SkinMatch is a budget-first skincare app for beginners in Poland. Answer 12 quick questions about how your skin behaves, and it works out your skin type and builds a morning and evening routine from 50 real products by 13 brands, with prices in PLN and within your monthly budget.
 
-**Live app:** _coming soon_
+**Live app:** https://barbaralucbrobrand.github.io/SkinMatch-/
 
 [![Watch the 33-second intro video](docs/media/skinmatch-intro-cover.png)](docs/media/skinmatch-intro.mp4)
 
