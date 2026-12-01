@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>SkinMatch</title>
+  <meta name="description" content="Skincare that matches your skin: a routine built from 50 products by 13 brands with prices in PLN, a daily checklist and progress tracking.">
+  <meta name="theme-color" content="#F7F1E8">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="SkinMatch">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js" defer></script>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <main id="app" class="app"></main>
+  <nav id="tabbar" class="tabbar" aria-label="Main" hidden></nav>
+  <div id="sheet-root" class="sheet-root" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="sr-status" class="visually-hidden" role="status" aria-live="polite"></div>
+  <noscript>
+    <p class="noscript">SkinMatch needs JavaScript to run.</p>
+  </noscript>
+</body>
+</html>
