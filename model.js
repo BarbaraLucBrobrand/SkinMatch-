@@ -53,6 +53,8 @@ const HOW_TO = {
   Moisturiser: 'Smooth a pea-sized amount over face and neck.',
   Sunscreen: 'Two finger lengths for face and neck, last step every morning.',
   'Eye care': 'Tap a small amount around the eye area with your ring finger.',
+  Exfoliant: 'Sweep over clean, dry skin with a cotton pad or your hands, avoiding the eye area.',
+  Treatment: 'Apply a thin layer to clean skin before your moisturiser.',
   Mask: 'Use on clean skin as the pack describes, then moisturise.',
   Patch: 'Place on a clean, dry spot and leave it on for several hours.',
 };

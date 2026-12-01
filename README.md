@@ -1,6 +1,6 @@
 # SkinMatch
 
-**Skincare that matches your skin.** SkinMatch is a budget-first skincare app for beginners in Poland. Answer 12 quick questions about how your skin behaves, and it works out your skin type and builds a morning and evening routine from 50 real products by 13 brands, with prices in PLN and within your monthly budget.
+**Skincare that matches your skin.** SkinMatch is a budget-first skincare app for beginners in Poland. Answer 12 quick questions about how your skin behaves, and it works out your skin type and builds a morning and evening routine from 50 real products by 10 brands, with prices in PLN and within your monthly budget.
 
 **Live app:** https://barbaralucbrobrand.github.io/SkinMatch-/
 
@@ -27,7 +27,7 @@
 
 ## Product catalogue
 
-[`skinmatch_products.csv`](skinmatch_products.csv) is the app's only product source: 50 products (S001–S050) from Korean skincare brands and The Ordinary, priced from 10.69 to 127.00 PLN.
+[`skinmatch_products.csv`](skinmatch_products.csv) is the app's only product source: 50 products (P001–P050) from 10 pharmacy and drugstore brands (The Ordinary, CeraVe, La Roche-Posay, Bioderma, Garnier, Paula's Choice, COSRX, Tołpa, Ziaja, Nacomi), priced from 8.99 to 289.00 PLN.
 
 | Brand | Products | Brand | Products |
 | --- | ---: | --- | ---: |

@@ -11,6 +11,8 @@ import { glossaryFor } from '../content.js';
 import { addToRoutine, setOwned } from './routine.js';
 import { productCard } from './explore.js';
 
+const TREATMENT_CATEGORIES = ['Serum', 'Toner', 'Toner pad', 'Exfoliant', 'Treatment'];
+
 export const title = (ctx, id) => ctx.byId[id]?.name || 'Product';
 export const backFallback = () => '#explore';
 
@@ -142,7 +144,7 @@ function openAddSheet(ctx, p) {
     const steps = routine[time]
       .map((s, i) => ({ s, i, cur: ctx.byId[s.productId] }))
       .filter(({ cur }) => cur && (cur.category === p.category ||
-        (['Serum', 'Toner', 'Toner pad'].includes(cur.category) && ['Serum', 'Toner', 'Toner pad'].includes(p.category))));
+        (TREATMENT_CATEGORIES.includes(cur.category) && TREATMENT_CATEGORIES.includes(p.category))));
     return `
       <h3 class="sheet-sub">${label}</h3>
       <ul class="option-list">

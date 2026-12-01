@@ -14,7 +14,7 @@ const CARDS = [
   },
   {
     title: 'Real products, your budget',
-    text: (ctx) => `${ctx.products.length} products from ${brandCount(ctx.products)} brands – Korean skincare and The Ordinary – with prices in PLN. We match them to your skin and your monthly budget.`,
+    text: (ctx) => `${ctx.products.length} products from ${brandCount(ctx.products)} brands – pharmacy and drugstore skincare – with prices in PLN. We match them to your skin and your monthly budget.`,
     art: 'art-b',
   },
   {

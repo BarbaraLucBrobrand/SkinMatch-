@@ -14,7 +14,7 @@ export function render(ctx) {
       ${backHeader('About')}
       <div class="about-logo">${logo()}</div>
       <h1 class="page-title" tabindex="-1" data-focus>About SkinMatch</h1>
-      <p class="pd-text">SkinMatch is a budget-first skincare guide for beginners in Poland. It works out your skin type from how your skin behaves, builds a morning and evening routine from ${ctx.products.length} products by ${brandCount(ctx.products)} brands (Korean skincare and The Ordinary) with prices in PLN, and helps you stick to it.</p>
+      <p class="pd-text">SkinMatch is a budget-first skincare guide for beginners in Poland. It works out your skin type from how your skin behaves, builds a morning and evening routine from ${ctx.products.length} products by ${brandCount(ctx.products)} brands (pharmacy and drugstore skincare) with prices in PLN, and helps you stick to it.</p>
 
       <h2 class="section-title">How matching works</h2>
       <p class="pd-text">Your answers about shine, pores, flaky patches, reactions and breakouts give an oil score and flags for sensitivity and breakouts – that sets your skin type. Products are first filtered by skin type, time of day and safety rules, such as no retinoids or exfoliating acids during pregnancy and at most one strong active, used in the evening. Each remaining product gets points for the concerns you ranked, and the best match per step wins, with ties going to the cheaper product. If the total is over your budget, the most expensive products are swapped for cheaper matches.</p>

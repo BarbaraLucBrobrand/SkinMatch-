@@ -8,7 +8,7 @@ import { routineIds } from '../model.js';
 export const tabs = true;
 export const title = () => 'Explore';
 
-const MAX_PRICE = 130;
+export const MAX_PRICE = 300;
 const CONCERNS = ['acne_blemishes', 'pores_blackheads', 'oiliness', 'pigmentation', 'dullness', 'texture', 'dryness', 'barrier', 'sensitivity_redness', 'fine_lines', 'eye_area', 'sun_protection', 'makeup_removal'];
 
 const label = (c) => CONCERN_LABELS[c].charAt(0).toUpperCase() + CONCERN_LABELS[c].slice(1);
@@ -22,7 +22,7 @@ function filtered(ctx) {
     if (f.category && p.category !== f.category) return false;
     if (f.skinType && !p.skinTypes.includes(f.skinType) && !p.skinTypes.includes('all')) return false;
     if (f.concern && !p.concerns.includes(f.concern)) return false;
-    if (p.price > f.maxPrice) return false;
+    if (f.maxPrice < MAX_PRICE && p.price > f.maxPrice) return false;
     if (f.time === 'AM' && !usableAM(p)) return false;
     if (f.time === 'PM' && !usablePM(p)) return false;
     if (f.noRetinoids && p.retinoid) return false;

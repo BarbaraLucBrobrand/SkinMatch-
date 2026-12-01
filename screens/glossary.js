@@ -37,6 +37,7 @@ function entryHtml(g, ctx, open) {
 function listHtml(ctx, openId) {
   const needle = query.trim().toLowerCase();
   const list = GLOSSARY
+    .filter((g) => productsWith(g, ctx.products).length)
     .filter((g) => !needle || `${g.name} ${g.what}`.toLowerCase().includes(needle))
     .sort((a, b) => a.name.localeCompare(b.name));
   if (!list.length) return emptyState({ text: 'No ingredient matches your search.', action: 'Clear search', actionAttr: 'data-gl-clear' });

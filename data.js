@@ -22,6 +22,7 @@ export function toProduct(row) {
     retinoid: row.contains_retinoid.trim().toLowerCase() === 'yes',
     acid: row.contains_exfoliating_acid.trim().toLowerCase() === 'yes',
     url: row.product_url.trim(),
+    fragranceFree: String(row.fragrance_free || '').trim().toLowerCase(),
   };
 }
 
@@ -43,7 +44,7 @@ export async function loadProducts() {
 /** Number of distinct brands in the catalogue. */
 export const brandCount = (products) => new Set(products.map((p) => p.brand)).size;
 
-export const CATEGORIES = ['Cleanser', 'Toner', 'Toner pad', 'Serum', 'Moisturiser', 'Sunscreen', 'Eye care', 'Mask', 'Patch'];
+export const CATEGORIES = ['Cleanser', 'Toner', 'Exfoliant', 'Serum', 'Treatment', 'Moisturiser', 'Sunscreen', 'Eye care'];
 export const SKIN_TYPES = ['dry', 'normal', 'combination', 'oily', 'sensitive'];
 
 /** Human description of a product's time_of_day value. */

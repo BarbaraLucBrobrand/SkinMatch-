@@ -316,7 +316,7 @@ function openOwnSheet(ctx, time, index, commit) {
 
 function slotCategories(step, byId, time) {
   const slot = step.slot || slotFor(byId[step.productId].category, time);
-  const map = { amCleanser: ['Cleanser'], pmCleanser: ['Cleanser'], amSerum: ['Serum'], pmTreatment: ['Serum', 'Toner', 'Toner pad'], amMoisturiser: ['Moisturiser'], pmMoisturiser: ['Moisturiser'], amSunscreen: ['Sunscreen'] };
+  const map = { amCleanser: ['Cleanser'], pmCleanser: ['Cleanser'], amSerum: ['Serum'], pmTreatment: ['Serum', 'Toner', 'Toner pad', 'Exfoliant', 'Treatment'], amMoisturiser: ['Moisturiser'], pmMoisturiser: ['Moisturiser'], amSunscreen: ['Sunscreen'] };
   return map[slot] || [];
 }
 
