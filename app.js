@@ -21,8 +21,9 @@ import * as profile from './screens/profile.js';
 import * as shopping from './screens/shopping.js';
 import * as settings from './screens/settings.js';
 import * as about from './screens/about.js';
+import * as chat from './screens/chat.js';
 
-const SCREENS = { start, welcome, onboarding, quiz, result, home, routine, explore, product, glossary, progress, profile, shopping, 'app-settings': settings, about };
+const SCREENS = { start, welcome, onboarding, quiz, result, home, routine, explore, product, glossary, progress, profile, shopping, 'app-settings': settings, about, chat };
 
 const TABS = [
   { route: 'home', label: 'Home', icon: 'home' },
@@ -51,6 +52,7 @@ function freshSession() {
     routineTab: null,
     openCheckin: false,
     justTicked: null,
+    chat: null,
     explore: {
       q: '', category: '', skinType: '', concern: '', maxPrice: 300,
       time: '', noRetinoids: false, noAcids: false, sort: 'match',

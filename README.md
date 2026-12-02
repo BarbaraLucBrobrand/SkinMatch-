@@ -31,6 +31,8 @@
 - **Explore**: search by brand, product or ingredient; filter by category, skin type, concern, price, AM/PM, no retinoids or no acids; see match % and why a product is not recommended for you.
 - **Product pages**: why a product fits (or might not), ingredients linked to the glossary, favourites, shopping list and shop links.
 - **Ingredient glossary**: plain-language entries for the key ingredients in the catalogue.
+- **Ask SkinMatch (chat)**: ask about your own routine – the order of steps, how to use a product, how often, what an ingredient does, what clashes and what it costs. Answers come from your routine, the product sheet and the glossary, so it works offline with no account or API key. Questions about pain, rashes or medication get a clear "see a dermatologist". When SkinMatch runs as a Claude artifact, Claude answers instead (`ai.js`).
+- **SkinMatch card**: a Story-sized image of your skin type, routine and total that you can save or send to friends. It opens after you save a routine, and from Profile.
 - **Progress**: a 10-second daily check-in, a 30-day skin score chart, a calendar, photo comparison and insights after 7 check-ins.
 - **Installable PWA**: works offline after the first visit.
 
@@ -69,7 +71,10 @@ Plain HTML, CSS and JavaScript (ES modules), with no framework, no build step an
 | `model.js` | Saved-routine helpers: cost, conflicts, active nights, log, streak |
 | `data.js` | CSV loading and catalogue helpers |
 | `storage.js` | `localStorage` (`skinmatch:v1`) and IndexedDB photos |
-| `content.js` | Tips of the day and the ingredient glossary |
+| `content.js` | Disclaimer, tips of the day and the ingredient glossary |
+| `assistant.js` | Ask SkinMatch: the built-in chat answers |
+| `ai.js` | Optional Claude answers and explanations (only inside a Claude artifact) |
+| `share.js` | The SkinMatch card (canvas image, save and share) |
 | `webhook.js`, `config.js` | Optional anonymous results to Google Sheets via Make |
 | `ui.js` | Icons, bottom sheet, toast, formatting helpers |
 | `screens/` | One module per screen |

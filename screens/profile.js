@@ -1,4 +1,4 @@
-/* Profile – skin profile card, preferences, favourites, shelf, shopping list, links. */
+/* Profile – skin profile card, preferences, favourites, shelf, shopping list, Ask SkinMatch, SkinMatch card, links. */
 
 import {
   esc, ICONS, thumb, emptyState, formatPrice, formatDate, openSheet, closeSheet, toast, plural, dateKey,
@@ -9,6 +9,7 @@ import {
 import { QUESTION_BY_ID, computeProfile } from '../quiz.js';
 import { toSavedRoutine, changedCount, activePlans, routineCost } from '../model.js';
 import { sendRoutineSaved } from '../webhook.js';
+import { openShareCard, cardFromStore } from '../share.js';
 
 export const tabs = true;
 export const title = () => 'Profile';
@@ -74,6 +75,8 @@ export function render(ctx) {
 
       <h2 class="section-title">More</h2>
       <ul class="menu">
+        ${ctx.hasRoutine() ? `<li><a class="menu-row" href="#chat">${ICONS.chat}<span>Ask SkinMatch<small>Questions about your routine</small></span>${ICONS.chevronRight}</a></li>
+        <li><button type="button" class="menu-row" data-pf="card">${ICONS.sparkle}<span>My SkinMatch card<small>Save it or send it to friends</small></span>${ICONS.chevronRight}</button></li>` : ''}
         <li><a class="menu-row" href="#shopping">${ICONS.bag}<span>Shopping list<small>${store.shopping.length ? `${plural(store.shopping.length, 'product')} · ${formatPrice(shoppingTotal)}` : 'Empty'}</small></span>${ICONS.chevronRight}</a></li>
         <li><a class="menu-row" href="#glossary">${ICONS.book}<span>Ingredient glossary</span>${ICONS.chevronRight}</a></li>
         <li><a class="menu-row" href="#app-settings">${ICONS.settings}<span>Settings<small>Reminders, dark mode, your data</small></span>${ICONS.chevronRight}</a></li>
@@ -85,6 +88,10 @@ export function render(ctx) {
 export function mount(root, ctx) {
   root.querySelectorAll('[data-pf="quiz"]').forEach((b) => b.addEventListener('click', () => ctx.startQuiz()));
   root.querySelector('[data-pf="prefs"]')?.addEventListener('click', () => openPrefs(ctx));
+  root.querySelector('[data-pf="card"]')?.addEventListener('click', () => {
+    const card = cardFromStore(ctx);
+    if (card) openShareCard(card);
+  });
 }
 
 /* ---------- Edit preferences: budget, routine length, things to avoid ---------- */
