@@ -90,6 +90,8 @@ export const ICONS = {
   download: line('<path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/>'),
   filter: line('<path d="M4 6h16"/><path d="M7 12h10"/><path d="M10 18h4"/>'),
   user: line('<circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/>'),
+  chat: line('<path d="M5 5.5h14a1.5 1.5 0 0 1 1.5 1.5v8.5a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17H5a1.5 1.5 0 0 1-1.5-1.5V7A1.5 1.5 0 0 1 5 5.5z"/><path d="M8 10h8"/><path d="M8 13h5"/>'),
+  share: line('<path d="M12 15V4"/><path d="M8 8l4-4 4 4"/><path d="M6 11H5v9h14v-9h-1"/>'),
 };
 
 export const logo = () => `<div class="logo">${ICONS.logo}<span>SkinMatch</span></div>`;

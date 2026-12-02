@@ -1,4 +1,4 @@
-/* Home – today's checklist, streak, SPF reminder, tip of the day, active-night planner. */
+/* Home – today's checklist, streak, SPF reminder, tip of the day, Ask SkinMatch, active-night planner. */
 
 import {
   esc, ICONS, thumb, emptyState, dateKey, parseKey, dayName, announce, WEEK,
@@ -165,6 +165,13 @@ export function render(ctx) {
         <div><p class="card-label">Tip of the day</p>
         <p class="card-text">${esc(tipOfTheDay(ctx.profile()))}</p></div>
       </div>
+
+      <a class="card card-ask" href="#chat">
+        <span class="card-icon">${ICONS.chat}</span>
+        <span><span class="card-title">Ask SkinMatch</span>
+        <span class="card-text">Questions about your routine? Ask how to use a product, how often or what clashes.</span></span>
+        ${ICONS.chevronRight}
+      </a>
 
       ${planner}
 

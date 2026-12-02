@@ -1,4 +1,4 @@
-/* Result – skin profile, the matched routine, "Save my routine" and a comparison on retake. */
+/* Result – skin profile, the matched routine, "Save my routine", the SkinMatch card, the chat and a comparison on retake. */
 
 import { CONCERN_LABELS, skinTypeTitle } from '../matching.js';
 import { toSavedRoutine, changedCount, routineCost, activePlans } from '../model.js';
@@ -7,6 +7,8 @@ import {
   esc, ICONS, logo, formatPrice, productName, plural, capitalise, dateKey, copyText, announce, disclaimerNote,
 } from '../ui.js';
 import { DISCLAIMER } from '../content.js';
+import { aiExplain } from '../ai.js';
+import { openShareCard } from '../share.js';
 
 export const title = () => 'Your match';
 
@@ -84,6 +86,7 @@ export function render(ctx) {
         <p class="profile-type">${esc(skinTypeTitle(profile))}</p>
         <ul class="chips" aria-label="Your focus and budget">${chips}</ul>
         <p class="profile-summary">${esc(summary)}</p>
+        ${ctx.session.result.ai === 'done' ? '<p class="ai-badge">Explained by SkinMatch AI</p>' : ''}
       </div>
       ${warnings}
 
@@ -107,6 +110,14 @@ export function render(ctx) {
         ${notes.info.map((t) => `<li>${ICONS.info}<span>${esc(t)}</span></li>`).join('')}
       </ul>
 
+      <a class="card card-ask" href="#chat">
+        <span class="card-icon">${ICONS.chat}</span>
+        <span><span class="card-title">Ask about your routine</span>
+        <span class="card-text">How do I use it? How often? What clashes? Ask SkinMatch.</span></span>
+        ${ICONS.chevronRight}
+      </a>
+      <button type="button" class="btn btn-share" data-result="card">${ICONS.sparkle}<span>See my SkinMatch card</span></button>
+
       ${compare}
       <button type="button" class="btn btn-primary btn-save" data-result="save" ${saved ? 'disabled' : ''}>${saved ? 'Routine saved' : current ? 'Replace my routine' : 'Save my routine'}</button>
       <div class="actions">
@@ -125,6 +136,7 @@ export function mount(root, ctx) {
   }
 
   root.querySelector('[data-result="save"]').addEventListener('click', () => saveRoutine(ctx));
+  root.querySelector('[data-result="card"]').addEventListener('click', () => openShareCard(result));
   root.querySelector('[data-result="retake"]').addEventListener('click', () => ctx.startQuiz());
   root.querySelector('[data-result="copy"]').addEventListener('click', async (e) => {
     const button = e.currentTarget;
@@ -133,6 +145,24 @@ export function mount(root, ctx) {
     announce(ok ? 'Routine copied to the clipboard.' : 'Copying failed. Please try again.');
     setTimeout(() => { button.textContent = 'Copy my routine'; }, 2000);
   });
+  explainWithClaude(ctx);
+}
+
+/* Where Claude is available (artifact), it rewrites the "why" lines once; otherwise the rule text stays. */
+async function explainWithClaude(ctx) {
+  const result = ctx.session.result;
+  if (result.ai) return;
+  result.ai = 'loading';
+  const got = await aiExplain(result.profile, result.routine);
+  if (ctx.session.result !== result) return;
+  if (got && Object.keys(got.reasons).length) {
+    result.reasons = { ...result.reasons, ...got.reasons };
+    if (got.summary) result.summary = got.summary;
+    result.ai = 'done';
+    if (location.hash === '#result') ctx.rerender();
+  } else {
+    result.ai = 'off';
+  }
 }
 
 function saveRoutine(ctx) {
@@ -169,7 +199,8 @@ function saveRoutine(ctx) {
   ctx.session.quiz = null;
 
   sendRoutineSaved(profile.type, store.routine, routineCost(store.routine, ctx.byId, store.shelf));
-  ctx.returnHome();
+  // End of the flow: show the shareable SkinMatch card, then go home when it closes.
+  openShareCard(result, { onClose: () => ctx.returnHome() }).catch(() => ctx.returnHome());
 }
 
 function routineAsText({ profile, routine, reasons, notes }) {

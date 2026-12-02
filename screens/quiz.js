@@ -157,5 +157,6 @@ function finish(ctx) {
   const { summary, reasons } = explainWithAI(profile, routine);
   const notes = buildNotes(profile, routine);
   ctx.session.result = { answers, profile, routine, summary, reasons, notes, sent: false, saved: false };
+  ctx.session.chat = null; // a new routine starts a new conversation
   ctx.navigate('#result', { replace: true });
 }
