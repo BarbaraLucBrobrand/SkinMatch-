@@ -13,7 +13,7 @@
 - Product information – ingredients, skin types, prices, and vegan, cruelty-free or fragrance-free status – comes from manufacturers' and retailers' websites, not from user reviews or opinions. It may be incomplete or out of date, so always check the product label before use.
 - Every skin reacts differently. Patch-test new products. The SkinMatch team is not responsible for any adverse reactions or side effects from using the recommended products.
 
-[![Watch the 33-second intro video](docs/media/skinmatch-intro-cover.png)](docs/media/skinmatch-intro.mp4)
+[![Watch the 44-second intro video (SkinMatch final version)](docs/media/skinmatch-intro-cover.png)](docs/media/skinmatch-intro.mp4)
 
 <p>
   <img src="docs/screenshots/start.png" alt="Start screen" width="200">
